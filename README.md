@@ -42,15 +42,3 @@ cd CapstoneHub-ReactJS
 npm install
 npm run dev
 ```
-
----
-
-## Deployment on Railway (`CapstoneHub-NextJS` only)
-
-Because both projects live in this repository, configure Railway to build and deploy only `CapstoneHub-NextJS`:
-
-1. In the **Railway Dashboard**, open your service → **Settings** → **Source**.
-2. Set **Root Directory** to `CapstoneHub-NextJS`.
-   - Railway will automatically pick up `CapstoneHub-NextJS/railway.json` (Nixpacks build, `prisma generate` + `next build`, and `prisma db push` + `next start`).
-3. *(Optional)* Set **Watch Paths** to `/CapstoneHub-NextJS/**` so commits to `CapstoneHub-ReactJS` do not trigger unnecessary redeploys.
-4. Add required environment variables (such as `DATABASE_URL` and `JWT_SECRET`) under the service's **Variables** tab.
